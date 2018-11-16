@@ -3,7 +3,8 @@
 > Having said that, this is a newer box & not much out there, so if you find yourself stuck at some point, perhaps this 
 > may help.
 > Done without use of Metasploit, as in prep style for OSCP. 
-> Working on this with the images (not showing) & cleaning it up. Bare with me, I'll tidy it up.
+> Working on this with the images (not showing) & cleaning it up. Bare with me, I'll tidy it up. These are just from my 
+> notes.
 
 Victim IP at 192.168.239.146
 
@@ -18,7 +19,7 @@ PORT      STATE SERVICE VERSION
 
 Reconscan: which really comes in handy, but I probably need to examine the code and my folder links.
 
-root@kali:~/oscp-master/recon_enum# python reconscan.py 192.168.239.146
+>root@kali:~/oscp-master/recon_enum# python reconscan.py 192.168.239.146
 
 > * * ------------------------------------------------------------
 > * * !!!!                      RECON SCAN                   !!!!!
@@ -249,7 +250,7 @@ Inspecting Elements on port 31337, there’s a message:
 
 Dl'd the Bunny pic because it says to follow the White Rabbit, but no hidden message. 
  
-![Bunny png]([Bunny](https://i.imgur.com/j3auAso.png))
+https://i.imgur.com/j3auAso.png
 
 
 Inspected element on basic port 31337 And found this:
