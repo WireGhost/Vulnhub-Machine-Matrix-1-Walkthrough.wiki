@@ -368,10 +368,10 @@ so now we ssh guest@192.168.239.146 and try k1ll0r7n as the password.
 
 Good.
 
-root@kali:~# ssh guest@192.168.239.146
-guest@192.168.239.146's password: 
-Last login: Mon Aug  6 16:25:44 2018 from 192.168.56.102
-guest@porteus:~$ 
+-root@kali:~# ssh guest@192.168.239.146
+-guest@192.168.239.146's password: 
+-Last login: Mon Aug  6 16:25:44 2018 from 192.168.56.102
+-guest@porteus:~$ 
 
 Damn! rbash shell, so I need to brush up on this. 
 
