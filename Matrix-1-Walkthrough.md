@@ -236,6 +236,8 @@ Dir found: /assets/js/ - 200
 Dir found: /assets/vendors/ - 200
 DirBuster Stopped"
 
+https://i.imgur.com/F7DC4w9.png
+
 
 A lot, but not much that screams at me. I did try a lot and that was a rabbit hole in retrospect. 
 
@@ -246,7 +248,7 @@ Trying to hydra this to see if any common obvious Matrix names jump out:
 And one with user as Morpheus: But nothing!
 Inspecting Elements on port 31337, there’s a message: 
 
-![Matrix Insp E Message]([Imgur](https://i.imgur.com/z8giZ8R.png)) 
+https://i.imgur.com/z8giZ8R.png 
 
 Dl'd the Bunny pic because it says to follow the White Rabbit, but no hidden message. 
  
@@ -255,7 +257,7 @@ https://i.imgur.com/j3auAso.png
 
 Inspected element on basic port 31337 And found this:
  
-![Base64 ]([Imgur](https://i.imgur.com/sRhJrHi.png))
+https://i.imgur.com/sRhJrHi.png
 
 OK, so inspecting Element pulling Base64 found this: 
 
@@ -266,13 +268,13 @@ ZWNobyAiVGhlbiB5b3UnbGwgc2VlLCB0aGF0IGl0IGlzIG5vdCB0aGUgc3Bvb24gdGhhdCBiZW5kcywg
 
 I screwed up for a while chasing that white rabbit phrase! Tried Cipher.matrix on 31337/cipher.matrix and nothing, then I realized "Cypher" not Cipher.
 
-![Cypher.matrix.bin]([Imgur](https://i.imgur.com/JQd0xx5.png))
+https://i.imgur.com/JQd0xx5.png
  
 Got a bin file. So I'll string it. 
 
 Ran Strings on the Cypher.matrix binary. 
 
-![split brain]([Imgur](https://i.imgur.com/MW423O9.png)) 
+https://i.imgur.com/MW423O9.png
 
 >root@kali:~# strings Cypher.matrix
 +++++ ++++[ ->+++ +++++ +<]>+ +++++ ++.<+ +++[- >++++ <]>++ ++++. +++++
@@ -341,7 +343,7 @@ Which decrypts to:
 "You can enter into matrix as guest, with password k1ll0rXX
 Note: Actually, I forget last two characters so I have replaced with XX try your luck and find correct string of password"
  
-![brainfckdecoded]([Imgur](https://i.imgur.com/qyBGcKP.png))
+https://i.imgur.com/qyBGcKP.png
 
 Went to https://www.dcode.fr/brainfuck-language
 
@@ -358,14 +360,14 @@ cmd: root@kali:~# hydra -l guest -P k1ll0r.txt 192.168.239.146 ssh -V
 
 Gives the verbose output. 
  
-![Hydra SSH]([Imgur](https://i.imgur.com/5NklnMt.png))
+https://i.imgur.com/5NklnMt.png
 
 nice: so: 22][ssh] host: 192.168.239.146   login: guest   password: k1ll0r7n
 
 
 so now we ssh guest@192.168.239.146 and try k1ll0r7n as the password. 
  
-[Imgur](https://i.imgur.com/vPsQn1n.png)
+https://i.imgur.com/vPsQn1n.png
 
 Good.
 
@@ -376,7 +378,7 @@ Good.
 
 Damn! rbash shell, so I need to brush up on this. 
 
-![rbash shell]([Imgur](https://i.imgur.com/bNRBDbl.png)) 
+https://i.imgur.com/sgU49pN.png 
 
 So in rbash $PATH displays our path. 
 
@@ -398,21 +400,21 @@ writing in vi
 
 !/bin/bash  then :w to write :q to quit
 
-![vi ]([Imgur](https://i.imgur.com/WIX0Ead.png))
+https://i.imgur.com/WIX0Ead.png
 
 then back in the rbash shell
 
-![root gained]([Imgur](https://i.imgur.com/o0uBVc2.png))
+https://i.imgur.com/bNRBDbl.png
 
 root@kali:~# ssh guest@192.168.239.146
  
 and we're good. 
  
-![rooted1]([Imgur](https://i.imgur.com/o0uBVc2.png))
+https://i.imgur.com/o0uBVc2.png
 
 And the Flag too: 
  
-![flag]([Imgur](https://i.imgur.com/6Y2SYpx.png))
+https://i.imgur.com/6Y2SYpx.png
 
 Some rbash resources: 
 
