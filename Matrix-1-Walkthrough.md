@@ -162,7 +162,7 @@ Strings doesn’t show anything useful here.
 
 Tried Dirbuster again, for kicks. 
 
-root@kali:~# dirbuster
+"root@kali:~# dirbuster
 Starting OWASP DirBuster 1.0-RC1
 Nov 08, 2018 1:44:34 PM org.apache.commons.httpclient.HttpMethodDirector executeWithRetry
 INFO: I/O exception (java.net.ConnectException) caught when processing request: Connection refused (Connection refused)
@@ -233,14 +233,14 @@ Dir found: /assets/fonts/fontawesome/fonts/ - 200
 Dir found: /assets/img/ - 200
 Dir found: /assets/js/ - 200
 Dir found: /assets/vendors/ - 200
-DirBuster Stopped
+DirBuster Stopped"
 
 
 A lot, but not much that screams at me. I did try a lot and that was a rabbit hole in retrospect. 
 
 Trying to hydra this to see if any common obvious Matrix names jump out: 
 
-root@kali:~# hydra -l neo -P /usr/share/wordlists/fasttrack.txt -f 192.168.239.146 -s 22 ssh
+>root@kali:~# hydra -l neo -P /usr/share/wordlists/fasttrack.txt -f 192.168.239.146 -s 22 ssh
 
 And one with user as Morpheus: But nothing!
 Inspecting Elements on port 31337, there’s a message: 
@@ -273,7 +273,7 @@ Ran Strings on the Cypher.matrix binary.
 
 ![split brain]([Imgur](https://i.imgur.com/MW423O9.png)) 
 
-root@kali:~# strings Cypher.matrix
+>root@kali:~# strings Cypher.matrix
 +++++ ++++[ ->+++ +++++ +<]>+ +++++ ++.<+ +++[- >++++ <]>++ ++++. +++++
 +.<++ +++++ ++[-> ----- ----< ]>--- -.<++ +++++ +[->+ +++++ ++<]> +++.-
 -.<++ +[->+ ++<]> ++++. <++++ ++++[ ->--- ----- <]>-- ----- ----- --.<+
@@ -368,9 +368,10 @@ so now we ssh guest@192.168.239.146 and try k1ll0r7n as the password.
 
 Good.
 
->root@kali:~# ssh guest@192.168.239.146  guest@192.168.239.146's password: 
+>root@kali:~# ssh guest@192.168.239.146  
+>guest@192.168.239.146's password: 
 >Last login: Mon Aug  6 16:25:44 2018 from 192.168.56.102
->guest@port...
+>guest@porteus...
 
 Damn! rbash shell, so I need to brush up on this. 
 
